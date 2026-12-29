@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SIMPUS - Sistem Informasi Pendaftaran Pasien Puskesmas">
+  <title>SIMPUS - Pendaftaran Pasien</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <h1>SIMPUS</h1>
+      <p>Sistem Informasi Pendaftaran Pasien Puskesmas</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="dashboard" aria-labelledby="dashboard-title">
+      <h2 id="dashboard-title">Dashboard</h2>
+
+      <div class="summary-card">
+        <h3>Jumlah Pasien Terdaftar</h3>
+        <p>
+          <span id="totalPatients" aria-live="polite">0</span>
+          <span>pasien</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="registration" aria-labelledby="registration-title">
+      <h2 id="registration-title">Formulir Pendaftaran Pasien</h2>
+
+      <form id="patientForm">
+        <div class="form-group">
+          <label for="medicalRecordNumber">Nomor Rekam Medis</label>
+          <input
+            type="text"
+            id="medicalRecordNumber"
+            name="medicalRecordNumber"
+            autocomplete="off"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="patientName">Nama Pasien</label>
+          <input
+            type="text"
+            id="patientName"
+            name="patientName"
+            autocomplete="name"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="birthDate">Tanggal Lahir</label>
+          <input
+            type="date"
+            id="birthDate"
+            name="birthDate"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="gender">Jenis Kelamin</label>
+          <select id="gender" name="gender" required>
+            <option value="">Pilih jenis kelamin</option>
+            <option value="Laki-laki">Laki-laki</option>
+            <option value="Perempuan">Perempuan</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="address">Alamat</label>
+          <textarea
+            id="address"
+            name="address"
+            rows="3"
+            autocomplete="street-address"
+            required
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="phoneNumber">Nomor Telepon</label>
+          <input
+            type="tel"
+            id="phoneNumber"
+            name="phoneNumber"
+            autocomplete="tel"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="complaint">Keluhan Singkat</label>
+          <textarea
+            id="complaint"
+            name="complaint"
+            rows="3"
+            required
+          ></textarea>
+        </div>
+
+        <button type="submit">Simpan Data Pasien</button>
+
+        <p id="formMessage" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="patient-list" aria-labelledby="patient-list-title">
+      <h2 id="patient-list-title">Daftar Pasien</h2>
+
+      <div class="table-wrapper">
+        <table>
+          <caption>Data pasien yang telah didaftarkan</caption>
+          <thead>
+            <tr>
+              <th scope="col">No.</th>
+              <th scope="col">Nomor Rekam Medis</th>
+              <th scope="col">Nama Pasien</th>
+              <th scope="col">Tanggal Lahir</th>
+              <th scope="col">Jenis Kelamin</th>
+              <th scope="col">Alamat</th>
+              <th scope="col">Nomor Telepon</th>
+              <th scope="col">Keluhan Singkat</th>
+            </tr>
+          </thead>
+          <tbody id="patientTableBody">
+            <!-- Baris data pasien akan ditambahkan oleh JavaScript. -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">
+      <p>&copy; SIMPUS - Aplikasi pembelajaran pendaftaran pasien</p>
+    </div>
+  </footer>
+</body>
+</html>
